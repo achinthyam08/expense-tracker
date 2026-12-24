@@ -1,0 +1,174 @@
+/* ===== Colours: change them here and the whole app updates ===== */
+:root {
+  --bg: #f4f6f8;
+  --surface: #ffffff;
+  --text: #1f2933;
+  --muted: #5b6673;
+  --border: #cfd6de;
+  --primary: #2954c8;
+  --on-primary: #ffffff;
+  --income: #18794e;
+  --expense: #c62a2f;
+  --radius: 10px;
+  --gap: 1rem;
+}
+
+[data-theme="dark"] {
+  --bg: #12161c;
+  --surface: #1c222b;
+  --text: #e8ecf1;
+  --muted: #a4afbc;
+  --border: #3a4452;
+  --primary: #8aa8ff;
+  --on-primary: #10151d;
+  --income: #4cc38a;
+  --expense: #ff8589;
+}
+
+/* ===== Base ===== */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.5;
+}
+
+h1 { font-size: 1.3rem; }
+h2 { font-size: 1.1rem; margin-bottom: 0.75rem; }
+h3 { font-size: 0.9rem; color: var(--muted); font-weight: 600; }
+a { color: var(--primary); }
+[hidden] { display: none !important; }
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* ===== Layout (mobile first) ===== */
+.site-header, .container, .site-footer {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: var(--gap);
+}
+
+.site-header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--gap);
+}
+
+.container, .layout, .summary {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--gap);
+}
+
+.layout { align-items: start; }
+
+.card, .panel {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: var(--gap);
+}
+
+.card-income { border-left: 5px solid var(--income); }
+.card-expense { border-left: 5px solid var(--expense); }
+.amount { font-size: 1.6rem; font-weight: 700; overflow-wrap: anywhere; }
+.card-income .amount { color: var(--income); }
+.card-expense .amount { color: var(--expense); }
+.amount.negative { color: var(--expense); }
+
+/* ===== Forms and buttons ===== */
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.field { margin-bottom: 0.5rem; }
+.field label { display: block; font-weight: 600; margin-bottom: 0.25rem; }
+
+input, select, .btn {
+  font: inherit;
+  color: var(--text);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 0.5rem 0.75rem;
+  min-height: 2.75rem; /* easy to tap on phones */
+}
+
+.field input, .field select { width: 100%; }
+input[aria-invalid="true"], select[aria-invalid="true"] { border-color: var(--expense); }
+.error { color: var(--expense); font-size: 0.85rem; min-height: 1.3rem; }
+
+.btn { cursor: pointer; }
+.btn:hover { border-color: var(--primary); }
+.btn-primary { background: var(--primary); border-color: var(--primary); color: var(--on-primary); }
+.btn-primary:hover { filter: brightness(1.1); }
+.btn-ghost { background: transparent; }
+
+input:focus-visible, select:focus-visible, .btn:focus-visible, a:focus-visible {
+  outline: 3px solid var(--primary);
+  outline-offset: 2px;
+}
+
+.small { font-size: 0.8rem; margin-top: 0.5rem; }
+#converted:not(:empty) { margin-top: 0.75rem; font-weight: 600; }
+
+/* ===== Transaction list ===== */
+.toolbar { margin-bottom: 0.75rem; }
+.toolbar .btn { margin-left: auto; }
+.empty { color: var(--muted); text-align: center; padding: 2rem 0.5rem; }
+.transaction-list, .chart { list-style: none; }
+
+.transaction {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  border: 1px solid var(--border);
+  border-left-width: 5px;
+  border-radius: 6px;
+  padding: 0.75rem;
+  margin-bottom: 0.5rem;
+}
+
+.transaction.income { border-left-color: var(--income); }
+.transaction.expense { border-left-color: var(--expense); }
+.transaction-info { flex: 1 1 10rem; overflow-wrap: anywhere; }
+.transaction-info small { display: block; color: var(--muted); }
+.transaction-amount { font-weight: 700; margin-left: auto; }
+.income .transaction-amount { color: var(--income); }
+.expense .transaction-amount { color: var(--expense); }
+
+/* ===== Category chart (plain CSS bars) ===== */
+.chart li { margin-bottom: 0.75rem; }
+.chart-label { display: flex; justify-content: space-between; gap: var(--gap); }
+.bar { height: 0.6rem; background: var(--border); border-radius: 99px; overflow: hidden; }
+.bar span { display: block; height: 100%; background: var(--expense); }
+
+.site-footer { text-align: center; color: var(--muted); font-size: 0.85rem; }
+
+/* ===== Tablet: three summary cards in a row ===== */
+@media (min-width: 600px) {
+  h1 { font-size: 1.6rem; }
+  .summary { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .amount { font-size: 1.4rem; }
+}
+
+/* ===== Laptop and up: form beside the list ===== */
+@media (min-width: 900px) {
+  .layout { grid-template-columns: 340px minmax(0, 1fr); }
+  .amount { font-size: 1.8rem; }
+}
